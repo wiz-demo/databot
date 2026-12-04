@@ -203,7 +203,7 @@ jobs:
 
       - name: Run Wiz Security Scan (Code-to-Cloud mapping)
         run: |
-          sudo -E ${{ env.WIZCLI_PATH }} scan container-image "${{ env.IMAGE_REGISTRY }}/${{ matrix.image_name }}:latest" \
+          ${{ env.WIZCLI_PATH }} scan container-image "${{ env.IMAGE_REGISTRY }}/${{ matrix.image_name }}:latest" \
             --dockerfile "./docker/${{ matrix.dockerfile }}/Dockerfile" \
             --tag github_action_run_id=${{ github.run_id }} \
             --tag dockerfile=${{ matrix.dockerfile }} \
@@ -221,8 +221,8 @@ jobs:
 
       - name: Tag Image in Wiz
         run: |
-          sudo -E ${{ env.WIZCLI_PATH }} tag "${{ env.IMAGE_REGISTRY }}/${{ matrix.image_name }}:latest"
-          sudo -E ${{ env.WIZCLI_PATH }} tag "${{ env.IMAGE_REGISTRY }}/${{ matrix.image_name }}:${{ env.DEPLOY_ENV }}-${{ github.sha }}"
+          ${{ env.WIZCLI_PATH }} tag "${{ env.IMAGE_REGISTRY }}/${{ matrix.image_name }}:latest"
+          ${{ env.WIZCLI_PATH }} tag "${{ env.IMAGE_REGISTRY }}/${{ matrix.image_name }}:${{ env.DEPLOY_ENV }}-${{ github.sha }}"
         continue-on-error: true
 
       - name: Upload SARIF file
