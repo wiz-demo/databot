@@ -47,18 +47,19 @@ jobs:
       fail-fast: false
       matrix:
         # Distinct baked personas & GAR package names per variant so neither container image
-        # collides with the GitHub repository VCS scan (PulseCore) or with each other in Wiz AI Agents:
-        #   debian -> finpulse-debian   (AGENT_NAME=FinPulse)
-        #   wizos  -> vaultpulse-wizos  (AGENT_NAME=VaultPulse)
+        # collides with the GitHub repository VCS scan (PulseCore) or with each other in Wiz AI Agents,
+        # while retaining the -DataBot suffix so Wiz substring searches for "databot" still find them:
+        #   debian -> finpulse-databot-debian    (AGENT_NAME=FinPulse-DataBot)
+        #   wizos  -> vaultpulse-databot-wizos   (AGENT_NAME=VaultPulse-DataBot)
         include:
           - dockerfile: debian
-            image_name: finpulse-debian
-            agent_name: FinPulse
-            agent_slug: finpulse
+            image_name: finpulse-databot-debian
+            agent_name: FinPulse-DataBot
+            agent_slug: finpulse-databot
           - dockerfile: wizos
-            image_name: vaultpulse-wizos
-            agent_name: VaultPulse
-            agent_slug: vaultpulse
+            image_name: vaultpulse-databot-wizos
+            agent_name: VaultPulse-DataBot
+            agent_slug: vaultpulse-databot
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # ratchet:actions/checkout@v6.0.2

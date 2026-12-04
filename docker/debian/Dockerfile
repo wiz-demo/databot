@@ -1,5 +1,5 @@
-# Standard FinPulse image (Debian-based python:slim).
-# Paired with docker/wizos/Dockerfile (VaultPulse) to demonstrate the CVE/attack-surface
+# Standard FinPulse-DataBot image (Debian-based python:slim).
+# Paired with docker/wizos/Dockerfile (VaultPulse-DataBot) to demonstrate the CVE/attack-surface
 # delta between a stock base image and a hardened WizOS base image without colliding
 # AI_AGENT names in the Wiz Agent Catalog.
 # python:3.13.14-slim contains CVE-2026-15308 for Wiz Golden Demo custom security graph control (SHOW-917)
@@ -7,8 +7,8 @@
 # using standard tag syntax without @sha256: enables Wiz VCS parser Docker Image Declaration and Docker Correlation.
 FROM python:3.13.14-slim
 
-ARG AGENT_NAME=FinPulse
-ARG AGENT_SLUG=finpulse
+ARG AGENT_NAME=FinPulse-DataBot
+ARG AGENT_SLUG=finpulse-databot
 
 WORKDIR /app
 

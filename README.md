@@ -1,6 +1,6 @@
-# FinPulse
+# FinPulse-DataBot
 
-FinPulse is an AI-powered finance and database assistant (a "vibe-coded" internal
+FinPulse-DataBot is an AI-powered finance and database assistant (a "vibe-coded" internal
 Finance tool). A Flask app exposes a chat UI and an `/execute_tool` API backed by a
 Claude tool-use agent that can list tables, run arbitrary SQL, and execute code
 against a PostgreSQL database seeded with sensitive data (API credentials,
@@ -8,11 +8,12 @@ customer PII, employee compensation, financial records).
 
 This is the **containerized** Kubernetes companion suite to the VM-based Scenario 52
 Golden Demo (`wiz-demo-infra/scenarios/scenario52`, which retains the `DataBot`
-persona). To prevent duplicate `AI_AGENT` and Cloud Resource names across Wiz:
+persona). Each variant keeps a distinct prefix so entries do not collide identically in
+Wiz catalogs while retaining `-DataBot`/`-databot` so Wiz substring searches still surface them:
 - **Repository source template:** `PulseCore`
-- **Standard Debian image (`finpulse-debian`):** `FinPulse`
-- **Hardened WizOS image (`vaultpulse-wizos`):** `VaultPulse`
-- **Kubernetes cluster service identities (`wiz-demo-kubernetes`):** `finpulse` on EKS, `treasurylens` on GKE, and `ledgeriq` on AKS.
+- **Standard Debian image (`finpulse-databot-debian`):** `FinPulse-DataBot`
+- **Hardened WizOS image (`vaultpulse-databot-wizos`):** `VaultPulse-DataBot`
+- **Kubernetes container & Service Catalog identities (`wiz-demo-kubernetes`):** `finpulse-databot` (`finpulse-databot-chatbot-eks`) on EKS, `treasurylens-databot` (`treasurylens-databot-chatbot-gke`) on GKE, and `ledgeriq-databot` (`ledgeriq-databot-chatbot-aks`) on AKS.
 
 *(Note: the GitHub repository URL remains `wiz-demo/databot` to preserve existing
 Workload Identity Federation and GitHub Actions OIDC bindings.)*
@@ -39,11 +40,11 @@ running workload** (Code-to-Cloud correlation):
 
 | Image | Baked Persona | Dockerfile | Base |
 |-------|---------------|------------|------|
-| `finpulse-debian` | `FinPulse` | `docker/debian/Dockerfile` | `python:3.13.14-slim` (standard) |
-| `vaultpulse-wizos` | `VaultPulse` | `docker/wizos/Dockerfile` | WizOS hardened base (`registry.os.wiz.io`) |
+| `finpulse-databot-debian` | `FinPulse-DataBot` | `docker/debian/Dockerfile` | `python:3.13.14-slim` (standard) |
+| `vaultpulse-databot-wizos` | `VaultPulse-DataBot` | `docker/wizos/Dockerfile` | WizOS hardened base (`registry.os.wiz.io`) |
 
 CI (`.github/workflows/build-scan-push.yml`) builds both variants via a matrix
-(`finpulse-debian` and `vaultpulse-wizos`), runs a Wiz CLI scan (`--dockerfile`,
+(`finpulse-databot-debian` and `vaultpulse-databot-wizos`), runs a Wiz CLI scan (`--dockerfile`,
 SARIF + SBOM), pushes to GAR, and tags the images in Wiz.
 
 ## Green-agent remediation
