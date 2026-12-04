@@ -1,4 +1,4 @@
-# Hardened VaultPulse image built on a WizOS near-zero-CVE base.
+# Hardened VaultPulse-DataBot image built on a WizOS near-zero-CVE base.
 # WizOS images are pulled from the Wiz secured-image registry (registry.os.wiz.io)
 # and require WizOS enabled on the tenant with pull credentials configured.
 # The apk del step strips the WizOS build/apk tooling to shrink the runtime
@@ -7,8 +7,8 @@
 # Build context is the repo root (docker build -f docker/wizos/Dockerfile .).
 FROM registry.os.wiz.io/python:3.13
 
-ARG AGENT_NAME=VaultPulse
-ARG AGENT_SLUG=vaultpulse
+ARG AGENT_NAME=VaultPulse-DataBot
+ARG AGENT_SLUG=vaultpulse-databot
 
 WORKDIR /app
 
