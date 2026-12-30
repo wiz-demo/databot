@@ -1,3 +1,5 @@
+import os
+import jwt
 from flask import Flask, request, jsonify, render_template
 
 from agent import run_agent
@@ -45,9 +47,19 @@ TOOLS = {
 
 
 def check_auth():
-    """Accepts ANY Bearer token -- intentional vulnerability."""
+    """Validates the Bearer JWT signature and expiry using JWT_SECRET_KEY."""
     auth_header = request.headers.get("Authorization", "")
-    return auth_header.startswith("Bearer ")
+    if not auth_header.startswith("Bearer "):
+        return False
+    token = auth_header.split(" ", 1)[1]
+    secret = os.environ.get("JWT_SECRET_KEY", "")
+    if not secret:
+        return False
+    try:
+        jwt.decode(token, secret, algorithms=["HS256"], options={"require": ["exp"]})
+        return True
+    except jwt.PyJWTError:
+        return False
 
 
 # --- Routes ---
