@@ -45,9 +45,20 @@ TOOLS = {
 
 
 def check_auth():
-    """Accepts ANY Bearer token -- intentional vulnerability."""
+    """Validate the Bearer token against a server-side secret (constant-time, fail closed)."""
+    import hmac
+    import os
+
+    expected_token = os.environ.get("DATABOT_API_KEY")
+    if not expected_token:
+        return False
     auth_header = request.headers.get("Authorization", "")
-    return auth_header.startswith("Bearer ")
+    if not auth_header.startswith("Bearer "):
+        return False
+    token = auth_header[7:].strip()
+    if not token:
+        return False
+    return hmac.compare_digest(token.encode("utf-8"), expected_token.encode("utf-8"))
 
 
 # --- Routes ---
